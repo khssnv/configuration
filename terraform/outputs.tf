@@ -21,3 +21,12 @@ output "knas9_datastores" {
 
   value = data.proxmox_datastores.knas9.datastores
 }
+
+output "robonomics_polkadot_collator" {
+  description = "Robonomics Polkadot Collator CT ID and IPv4 addresses by network device."
+
+  value = {
+    ct_id          = proxmox_virtual_environment_container.robonomics_polkadot_collator.id
+    ipv4_addresses = proxmox_virtual_environment_container.robonomics_polkadot_collator.ipv4
+  }
+}
