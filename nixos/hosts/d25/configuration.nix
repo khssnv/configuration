@@ -13,6 +13,7 @@
     ./hardware-configuration.nix
 
     ./android-studio.nix
+    ./coolercontrol.nix
     ./gns3.nix
     ./vllm.nix
     ./virtualisation.nix
