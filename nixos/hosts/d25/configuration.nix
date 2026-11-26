@@ -11,6 +11,8 @@
   imports = [
     ../../configuration.nix
     ./hardware-configuration.nix
+
+    ./android-studio.nix
     ./gns3.nix
     ./vllm.nix
     ./virtualisation.nix
