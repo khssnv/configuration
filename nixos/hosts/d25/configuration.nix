@@ -23,8 +23,19 @@
   ];
 
   boot = {
-    loader.systemd-boot.enable = true;
-    loader.efi.canTouchEfiVariables = true;
+    loader = {
+      efi.canTouchEfiVariables = true;
+
+      # GRUB groups older NixOS generations in a submenu, keeping the main
+      # menu compact. systemd-boot lacks submenu support:
+      # https://github.com/systemd/systemd/issues/9095
+      grub = {
+        enable = true;
+        efiSupport = true;
+        device = "nodev";
+        useOSProber = true;
+      };
+    };
     initrd.luks.devices."luks-d5bab83e-ca6a-465a-bd76-545b83ca306d".device = "/dev/disk/by-uuid/d5bab83e-ca6a-465a-bd76-545b83ca306d";
     resumeDevice = "/dev/mapper/luks-d5bab83e-ca6a-465a-bd76-545b83ca306d";
   };
