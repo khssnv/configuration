@@ -93,6 +93,11 @@
 
   programs.zsh.enable = true;
 
+  # Brave reads managed policies from /etc; other profile settings stay editable.
+  environment.etc."brave/policies/managed/downloads.json".text = builtins.toJSON {
+    DownloadDirectory = "/home/\${user_name}/Downloads/Brave";
+  };
+
   # Using system config to keep the user config mutable.
   environment.etc."codex/config.toml".source =
     (pkgs.formats.toml { }).generate "codex-system-config"
