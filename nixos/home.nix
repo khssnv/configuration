@@ -40,7 +40,7 @@ in
   home = {
     username = userName;
     homeDirectory = "/home/${userName}";
-    file.".gitconfig".source = ../dotfiles/.gitconfig;
+    file.".gitconfig".text = builtins.readFile ../dotfiles/.gitconfig;
 
     sessionVariables.GIT_EDITOR = pkgs.writeShellScript "git-editor" ''
       if [[ "''${TERM_PROGRAM:-}" == "vscode" ]]; then

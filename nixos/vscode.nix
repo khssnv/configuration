@@ -5,6 +5,9 @@
   ...
 }:
 
+let
+  gitTemplateDir = "${config.xdg.dataHome}/git/templates";
+in
 {
   # Use this stable path in VS Code's manually managed user settings. Required to configure MCPs.
   home.file.".local/bin/claude-code-vscode".source = pkgs.writeShellScript "claude-code-vscode" ''
@@ -14,6 +17,23 @@
     esac
     exec ${lib.getExe config.programs.claude-code.finalPackage} "$@"
   '';
+
+  # Cargo's libgit2 preserves the modes of Git's template directories.
+  # Read-only templates from the Nix store leave .git/hooks at 0555, so
+  # cargo init fails when installing sample hooks. Use a writable copy.
+  home.activation.installGitTemplates = lib.mkIf config.programs.vscode.enable (
+    lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      run install -d -m 0755 ${lib.escapeShellArg gitTemplateDir}
+      run cp -RL ${pkgs.git}/share/git-core/templates/. ${lib.escapeShellArg gitTemplateDir}
+      run chmod -R u+w ${lib.escapeShellArg gitTemplateDir}
+    ''
+  );
+  home.file.".gitconfig".text = lib.mkIf config.programs.vscode.enable (
+    lib.mkAfter ''
+      [init]
+          templateDir = "${gitTemplateDir}"
+    ''
+  );
 
   programs.vscode = {
     enable = true;
