@@ -28,6 +28,12 @@ resource "proxmox_virtual_environment_file" "hermes_user_data" {
           ]
         },
         {
+          name   = "hermes"
+          groups = ["sudo"]
+          shell  = "/bin/bash"
+          sudo   = "ALL=(ALL) NOPASSWD:ALL"
+        },
+        {
           name = "root"
           ssh_authorized_keys = [
             trimspace(file(pathexpand("~/.ssh/id_ed25519.pub")))
