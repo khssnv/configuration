@@ -28,6 +28,7 @@ in
       pkgs.hyphenDicts.en_US # American English hyphenation for LibreOffice.
       pkgs.hyphenDicts.ru_RU # Russian hyphenation for LibreOffice.
       pkgs.zed-editor
+      pkgs.gramps
       (pkgs.callPackage ../../pkgs/trik-studio/package.nix { })
       (pkgs.callPackage ../../pkgs/rotki.nix { })
     ];
