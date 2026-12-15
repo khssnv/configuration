@@ -1,4 +1,5 @@
 {
+  config,
   hostName,
   lib,
   pkgs,
@@ -7,6 +8,10 @@
 
 let
   gtkBookmarks = ''
+    file://${config.home.homeDirectory}/Desktop Desktop
+    file://${config.home.homeDirectory}/Documents Documents
+    file://${config.home.homeDirectory}/Downloads Downloads
+    file://${config.home.homeDirectory}/Workspace Workspace
     file:///mnt/truenas/shared-ssd ssd@truenas.lan
     file:///mnt/truenas/shared-hdd hdd@truenas.lan
     file:///mnt/truenas/transmission transmission@truenas.lan
