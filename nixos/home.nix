@@ -77,7 +77,6 @@ in
       discord
       element-desktop
       gimp
-      git
       gnome-boxes
       httrack
       just
@@ -126,6 +125,8 @@ in
         telemetry = "disabled";
       };
     };
+
+    git.enable = true;
 
     home-manager.enable = true;
 
