@@ -1,4 +1,5 @@
 {
+  claudeProfilePackage,
   config,
   lib,
   pkgs,
@@ -9,13 +10,18 @@ let
   gitTemplateDir = "${config.xdg.dataHome}/git/templates";
 in
 {
-  # Use this stable path in VS Code's manually managed user settings. Required to configure MCPs.
+  # The Claude Code extension normally launches its bundled CLI, bypassing
+  # the profile selection and plugin arguments defined in agents.nix. Set
+  # claudeCode.claudeProcessWrapper to this stable path in each VS Code profile.
+  # The extension can prepend its bundled executable path to the CLI arguments.
+  # Strip that path before forwarding the arguments to the managed CLI.
+  # https://code.claude.com/docs/en/vs-code-settings#run-your-own-claude-code-binary
   home.file.".local/bin/claude-code-vscode".source = pkgs.writeShellScript "claude-code-vscode" ''
     case "''${1-}" in
       ""|-*) ;;
       *) shift ;;
     esac
-    exec ${lib.getExe config.programs.claude-code.finalPackage} "$@"
+    exec ${lib.getExe claudeProfilePackage} "$@"
   '';
 
   # Cargo's libgit2 preserves the modes of Git's template directories.
@@ -172,7 +178,7 @@ in
             ];
 
             misc = [
-              config.programs.claude-code.finalPackage # anthropic.claude-code CLI integration.
+              claudeProfilePackage # anthropic.claude-code CLI integration.
               chromium # yzane.markdown-pdf Chromium runtime.
               graphviz # tintinweb.graphviz-interactive-preview and PlantUML diagrams.
               openscad # Leathong.openscad-language-support and URDF previews.
