@@ -160,6 +160,8 @@ in
         MinimizeToTray = true;
         ShowTrayIcon = true;
       };
+
+      settings.Security.QuickUnlock = false;
     };
 
     zsh = {
