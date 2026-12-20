@@ -14,6 +14,20 @@
 }:
 
 let
+  mkContext =
+    profile: agent:
+    let
+      dir = ../dotfiles/agents;
+      fragments = map (file: lib.trim (builtins.readFile (dir + "/${file}"))) [
+        "common.md"
+        "${agent}.md"
+        "${profile}/common.md"
+        "${profile}/${agent}.md"
+      ];
+    in
+    lib.concatStringsSep "\n\n" ([ "# Agent instructions" ] ++ lib.filter (text: text != "") fragments)
+    + "\n";
+
   # Both agents share upstream skills and local directories containing SKILL.md.
   localSkills = lib.mapAttrs (name: _: ../skills + "/${name}") (
     lib.filterAttrs (
@@ -30,7 +44,7 @@ let
   claudeUant = {
     configDir = "${config.home.homeDirectory}/.claude-uant";
     skillsCheckout = "${config.xdg.dataHome}/claude-uant/claude-skills";
-    context = ../dotfiles/agents.md;
+    context = mkContext "uant" "claude";
     skills = { inherit (skills) caveman; };
     mcpServers = { };
     plugins = [ ];
@@ -184,7 +198,7 @@ in
 
   home.file = {
     "${claudeUant.configDir}/CLAUDE.md".text = ''
-      ${builtins.readFile claudeUant.context}
+      ${lib.trim claudeUant.context}
 
       @${claudeUant.skillsCheckout}/.claude/CLAUDE.md
 
@@ -217,7 +231,7 @@ in
       enable = true;
       enableMcpIntegration = true;
       package = pkgsUnstable.claude-code;
-      context = ../dotfiles/agents.md;
+      context = mkContext "personal" "claude";
 
       inherit skills;
     };
@@ -225,7 +239,7 @@ in
     codex = {
       enable = true;
       package = pkgsUnstable.codex;
-      context = ../dotfiles/agents.md;
+      context = mkContext "personal" "codex";
 
       inherit skills;
     };
