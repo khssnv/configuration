@@ -176,7 +176,12 @@ let
   '';
 in
 {
-  _module.args = { inherit claudeProfilePackage; };
+  _module.args = {
+    inherit claudeProfilePackage;
+    # The Desktop launcher shares the CLI's work profile and skill installer.
+    inherit claudeSkillsUant;
+    claudeUantConfigDir = claudeUant.configDir;
+  };
 
   home.packages = [
     (lib.hiPrio claudeProfilePackage) # Takes precedence over Home Manager's finalPackage in PATH.

@@ -12,6 +12,7 @@ in
 {
   imports = [
     ../../home.nix
+    ./claude-desktop.nix
     (import ./gnome.nix { inherit idleDelay lib; })
   ];
 
@@ -29,7 +30,6 @@ in
       pkgs.hyphenDicts.ru_RU # Russian hyphenation for LibreOffice.
       pkgs.zed-editor
       pkgs.gramps
-      (pkgs.callPackage ../../pkgs/claude-desktop.nix { })
       (pkgs.callPackage ../../pkgs/trik-studio/package.nix { })
       (pkgs.callPackage ../../pkgs/rotki.nix { })
     ];
