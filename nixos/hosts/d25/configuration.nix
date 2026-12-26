@@ -50,6 +50,8 @@
     noto-fonts-color-emoji # Color emoji.
   ];
 
+  services.clamav.updater.enable = true;
+
   services.benqDisplayPilot2 = {
     enable = true;
     user = userName;
