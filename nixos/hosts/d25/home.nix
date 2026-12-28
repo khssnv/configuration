@@ -21,6 +21,7 @@ in
     stateVersion = "26.05";
 
     packages = [
+      pkgs.google-chrome
       pkgs.libreoffice-fresh
       pkgs.hunspell
       pkgs.hunspellDicts.en_US # American English dictionary for LibreOffice.
