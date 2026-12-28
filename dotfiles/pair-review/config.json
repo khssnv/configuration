@@ -1,0 +1,17 @@
+{
+  "providers": {
+    "claude-uant": {
+      "type": "claude",
+      "name": "Claude (UANT)",
+      "command": "claude-uant"
+    }
+  },
+  "chat_providers": {
+    "claude-uant": {
+      "type": "claude",
+      "name": "Claude (UANT)",
+      "command": "claude-uant",
+      "models_from": "claude"
+    }
+  }
+}

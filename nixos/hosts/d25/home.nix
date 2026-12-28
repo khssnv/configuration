@@ -30,6 +30,10 @@ in
       pkgs.hyphenDicts.ru_RU # Russian hyphenation for LibreOffice.
       pkgs.zed-editor
       pkgs.gramps
+      pkgs.anydesk
+      (pkgs.callPackage ../../pkgs/pair-review/package.nix {
+        managedConfig = ../../../dotfiles/pair-review/config.json;
+      })
       (pkgs.callPackage ../../pkgs/trik-studio/package.nix { })
       (pkgs.callPackage ../../pkgs/rotki.nix { })
     ];
