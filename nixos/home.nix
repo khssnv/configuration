@@ -52,6 +52,7 @@ in
 
     packages = with pkgs; [
       anki
+      appimage-run
       (
         let
           # Keep Electron and Bitwarden's native clipboard on X11: GNOME does
