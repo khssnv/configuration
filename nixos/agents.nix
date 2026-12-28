@@ -157,10 +157,12 @@ let
     export CLAUDE_CONFIG_DIR=${lib.escapeShellArg claudeUant.configDir}
     ${lib.getExe claudeSkillsUant} --ensure || exit $?
     # The Home Manager finalPackage includes the personal profile's plugins.
+    export DISABLE_AUTO_COMPACT=1
     exec ${lib.getExe config.programs.claude-code.package} ${lib.escapeShellArgs claudePluginArgsUant} "$@"
   '';
 
   claudeProfilePackage = pkgs.writeShellScriptBin "claude" ''
+    export DISABLE_AUTO_COMPACT=1
     personal=${lib.escapeShellArg config.programs.claude-code.configDir}
     uant=${lib.escapeShellArg claudeUant.configDir}
     profile=''${CLAUDE_CONFIG_DIR:-$personal}
@@ -202,6 +204,8 @@ in
   ];
 
   home.file = {
+    ".pi/agent/settings.json".source = ../dotfiles/pi/settings.json;
+
     "${claudeUant.configDir}/CLAUDE.md".text = ''
       ${lib.trim claudeUant.context}
 

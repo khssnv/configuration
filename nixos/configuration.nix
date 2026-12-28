@@ -99,6 +99,9 @@
   };
 
   # Using system config to keep the user config mutable.
+  #
+  # TODO: Disable automatic compaction when Codex supports it natively.
+  # https://github.com/openai/codex/issues/4106
   environment.etc."codex/config.toml".source =
     (pkgs.formats.toml { }).generate "codex-system-config"
       {
