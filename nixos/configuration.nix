@@ -98,6 +98,10 @@
     DownloadDirectory = "/home/\${user_name}/Downloads/Brave";
   };
 
+  environment.etc."slack-desktop.conf".text = builtins.toJSON {
+    defaults.DownloadPath = "/home/${userName}/Downloads/Slack";
+  };
+
   # Using system config to keep the user config mutable.
   #
   # TODO: Disable automatic compaction when Codex supports it natively.
