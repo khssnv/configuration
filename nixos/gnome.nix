@@ -70,6 +70,8 @@ in
 
       "org/gnome/desktop/calendar".show-weekdate = true;
 
+      "org/gnome/desktop/sound".allow-volume-above-100-percent = true;
+
       "org/gnome/desktop/interface" = {
         accent-color = "orange";
         clock-format = "24h";
