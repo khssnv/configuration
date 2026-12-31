@@ -189,6 +189,7 @@ in
     (lib.hiPrio claudeProfilePackage) # Takes precedence over Home Manager's finalPackage in PATH.
     claudePackageUant
     claudeSkillsUant
+    pkgs.bubblewrap # Codex Linux sandbox.
     pkgs.pi-coding-agent # `pi`, the agent little-coder is built on.
     pkgsUnstable.terraform-mcp-server # Stable still packages 0.5.2.
 
