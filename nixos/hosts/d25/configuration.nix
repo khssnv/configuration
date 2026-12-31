@@ -101,6 +101,9 @@
         update_every: 10
   '';
 
+  # Claude Desktop downloads its own dynamically linked Claude Code binary.
+  programs.nix-ld.enable = true;
+
   # MikroTik Netinstall.
   # Use the NixOS module rather than Home Manager to manage firewall ports.
   programs.netinstall = {
