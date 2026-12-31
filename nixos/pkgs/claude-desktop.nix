@@ -30,6 +30,7 @@
   nss,
   pango,
   pipewire,
+  profileXdgOpen ? null,
   stdenv,
   stdenvNoCC,
   udev,
@@ -118,7 +119,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
           libxtst
         ]
       }:/run/opengl-driver/lib
-      --prefix PATH : ${lib.makeBinPath [ xdg-utils ]}
+      --prefix PATH : ${
+        lib.makeBinPath (lib.optional (profileXdgOpen != null) profileXdgOpen ++ [ xdg-utils ])
+      }
       --add-flags --disable-setuid-sandbox
     )
   '';
